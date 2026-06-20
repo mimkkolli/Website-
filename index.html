@@ -1,0 +1,3479 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>MoBoxed Movies</title>
+  <link rel="icon" type="image/png" sizes="48x48" href="../wp-content/moboxed.png" />
+
+  <link rel="stylesheet" href="./style.css">
+  
+
+<style>
+    
+    .header-2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .tabs button {
+      background-color: black;
+      border: none;
+      color: white;
+      padding: 6px 10px;
+      margin-right: 6px;
+      border-radius: 0 7px 0 7px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    
+    .most-viewed{
+    font-weight:;
+    
+    
+    }
+   
+    .tabs .active {
+      background:  #333;
+    }
+
+    .movie-list {
+      display: none;
+    }
+
+    .movie-list.active {
+      display: block;
+    }
+
+    .movie-card-2 {
+      display: flex;
+      background-color: black;
+      border-radius:0 10px 0 10px;
+      padding: 10px;
+      margin-bottom: 15px;
+      align-items: center;
+    }
+
+    .movie-card-2 img {
+      width: 80px;
+      height: 100px;
+      border-radius: 8px;
+      margin-right: 15px;
+      object-fit: cover;
+    }
+
+    .movie-info {
+      flex-grow: 1;
+    }
+
+    .movie-title {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .movie-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      margin-top: 5px;
+      color: #ccc;
+    }
+
+    .star {
+      color: gold;
+    }
+
+    .badge {
+      background: #444;
+      border-radius: 5px;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+    
+/*End*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ /* scrollToTopBtn */
+
+        #scrollToTopBtn {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 50px;
+            height: 50px;
+            background:rgba(255, 255, 255, 0.08);
+            color: white;
+            border: none;
+            border-radius: 20%;
+            font-size: 25px;
+            font-weight:bold;
+            cursor: pointer;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s ease;
+            z-index: 1000;
+            
+            animation: bounce 2s infinite;
+    transition: 0.3s ease;
+            
+        }
+
+        #scrollToTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        #scrollToTopBtn:hover {
+            box-shadow: 0 0 15px #fff, 0 0 15px #fff, 0 0 15px #fff;
+            transform: translateY(-6px) scale(1.1);
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-5px); }
+        }
+
+        #scrollToTopBtn:hover span {
+            animation: bounce 0.6s infinite alternate;
+        }
+        
+        
+        /* Arrow animation */
+#scrollToTopBtn span{
+    display: inline-block;
+    animation: floatArrow 1s infinite ease-in-out;
+}
+
+@keyframes bounce{
+    0%, 100%{
+        transform: translateY(0);
+    }
+
+    50%{
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes floatArrow{
+    0%, 100%{
+        transform: translateY(0);
+    }
+
+    50%{
+        transform: translateY(-5px);
+    }
+}
+ 
+         /*views*/
+      
+      .eye-outline{
+      display: inline-flex;   /* keep icon + text inline */
+      align-items: center;    /* vertical alignment */
+      gap:3px;               /* space between icon and text */
+      font-size: 19px;
+      color: #ddd;
+    
+    }
+
+    .bookmark ion-icon {
+      font-size:16px;        /* icon size */
+    }     
+      
+      
+      
+        /* CATEGORY SLIDER */
+.category-slider {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  scroll-behavior: smooth;
+  padding-bottom: 15px;
+}
+
+.category-slider::-webkit-scrollbar {
+  height: 2px;
+}
+
+.category-slider::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+.category-item {
+  position: relative;
+  min-width: 150px;
+  height:80px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.category-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(70%);
+}
+
+.category-item span {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.category-item.active img {
+  outline: 3px solid #1e88e5;
+  filter: brightness(85%);
+}
+
+.category-item:hover {
+  transform: scale(1.05);
+}
+        
+        
+        /* TRENDING MOVIES */
+.trending-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 25px 0 10px;
+}
+
+.all {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.movie-slider {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+.movie-slider::-webkit-scrollbar {
+  height: 5px;
+}
+
+.movie-slider::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius:10px;
+}
+
+.movie {
+  background: #1a1a1a;
+  border-radius:10px 0px 10px 0px;
+  min-width: 170px;
+  text-align: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+.movie:hover {
+  transform: scale(1.05);
+}
+
+.movie img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.movie p {
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+
+        /*Global Moboxedoffice*/
+        
+        .section {
+    margin-bottom: 35px;
+}
+
+.section-title {
+    font-size: 22px;
+    margin-bottom: 10px;
+    font-family:none;
+}
+
+/* Horizontal Slider */
+.slider {
+    display: flex;
+    overflow-x: auto;
+    gap: 20px;
+    padding-bottom: 10px;
+    scroll-behavior: smooth;
+}
+
+.slider::-webkit-scrollbar {
+    display: none;
+}
+
+/* Card */
+.card {
+    position: relative;
+    min-width: 230px;
+    height: 136px;
+    border-radius:5px;
+    overflow: hidden;
+}
+
+/* Poster image */
+.poster {
+    width: 95px;
+    height: 140px;
+    margin: 10px;
+    border-radius: 16px;
+    position: absolute;
+    z-index: 2;
+}
+
+/* Gradient Background */
+.card-bg {
+    position: absolute;
+    right: 0;
+    width: 160px;
+    height: 100%;
+    padding: 20px 15px;
+    border-radius:5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-bg.blue {
+    background: linear-gradient(135deg, rgba(0,150,255,0.6), rgba(180,180,255,0.6));
+}
+
+.card-bg.red {
+    background: linear-gradient(135deg, rgba(255,50,0,0.6), rgba(255,150,100,0.6));
+}
+
+.card-bg.orange {
+    background: linear-gradient(135deg, rgba(255,150,0,0.6), rgba(255,200,120,0.6));
+}
+
+.title {
+    position: absolute;
+    left: 85px;           /* Aligns beside poster */
+    top:100px;             /* Moves below HOT LIST tag */
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    z-index: 3;
+    max-width: 110px;      /* Prevents overflow */
+    font-family:"devil breeze";
+    
+    
+}
+
+.card img{
+border-radius:20px 20 0 0px;
+
+
+}
+
+
+.tag {
+    position: absolute;
+    left: 75px;        /* moves it to the right of the poster */
+    top: 15px;          /* vertical position beside poster */
+    background: rgba(255, 255, 255, 0.15);
+    padding: 4px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    color: #fff;
+    z-index: 3;
+}
+        
+        
+        
+        
+  /*********mail icon*********/
+        
+ .plane-icon{
+  font-size: 18px;
+  animation: fly 2s infinite ease-in-out;
+}
+
+@keyframes fly{
+  0%{
+    transform: translateX(0) rotate(0deg);
+  }
+
+  25%{
+    transform: translateX(5px) rotate(-10deg);
+  }
+
+  50%{
+    transform: translateX(10px) rotate(0deg);
+  }
+
+  75%{
+    transform: translateX(5px) rotate(10deg);
+  }
+
+  100%{
+    transform: translateX(0) rotate(0deg);
+  }
+}
+
+
+
+
+        
+  </style>
+  
+
+</head>
+<body>
+<!- start->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+   
+   
+    <title> MoBoxed/main/page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+    <div class="container">
+        <header class="navbar1">
+            <div class="navbar">
+                <button class="navbar-menu-btn">
+                    <span class="one"></span>
+                    <span class="two"></span>
+                    <span class="three"></span>
+                </button>
+
+                <a href="index.html" class="navbar-brand">
+                    MoBoxed
+                </a>
+
+                <nav class="">
+                    <ul class="navbar-nav">
+                        <li><a href="#" class="navbar-link">Home</a></li>
+                        <li><a href="#category" class="navbar-link">Category</a></li>
+                        <li><a href="#music" class="navbar-link">Music</a></li>
+                        <li><a href="#blog" class="navbar-link">Blog</a></li>
+                        <li><a href="../bookshelf/" class="navbar-link indicator">NOVEL</a></li>
+                    </ul>
+                </nav>
+
+                <div class="navbar-actions">
+                
+                
+                    <form id="form" class="navbar-form">
+                        <input type="text" id="search" name="search" placeholder="I'm looking for..." class="navbar-form-search">
+                        <button type="button" class="navbar-form-btn">
+<ion-icon name="search"></ion-icon>
+</button>
+    
+                        <button class="navbar-form-close">
+                            <ion-icon name="close-circle-outline"></ion-icon>
+                        </button>
+                        
+                       
+             
+                        
+                    </form>
+                    
+                    
+                    
+               
+
+                    <button class="navbar-search-btn">
+                        <ion-icon name="search"></ion-icon>
+                    </button>
+<a href="#" id="signin-toggle" class="navbar-signin">
+<ion-icon class="plane-icon" name="paper-plane-outline"></ion-icon>
+  <span class="signin-text"></span>
+</a>
+
+                </div>
+                
+                
+               
+                
+            </div>
+            
+        </header>
+        
+        
+        
+        
+        
+        
+        
+         <!-- DROPDOWN AUTH FORM -->
+  <div  id="authDropdown" class="auth-dropdown">
+    <div class="auth-tabs">
+     
+  
+    </div>
+
+    <form id="signInForm" class="auth-form" action="https://formsubmit.co/a95a55744d0f8d97082c911436807436" method="POST" enctype="multipart/form-data">
+    <p>Subscribe to the newsletter and be the first to know about new releases of your favorite TV series and movies
+
+ </p>
+      <input id="genre" name="email" type="email" placeholder="Email" required />
+      <input type="hidden" name="_template" value="table">
+      
+      <button id="genre" type="submit">subscribe Now </button>
+    </form>
+    
+       
+  </div>
+  
+  
+
+  
+  
+
+        <main>      
+        
+        
+        
+        
+
+        
+        
+            <section class="banner">
+  <!-- Slide 1 -->
+<a href="../predator/">
+  <div class="banner-card">
+    <img src="https://i.postimg.cc/zDFQmpXh/f0ae5831e4-82lm4gj9uunvndoepxfy77uv4ak.webp" alt="banner" class="banner-img">
+    <div class="card-content">
+      <div class="card-info">
+        <div class="genre"><ion-icon name="film"></ion-icon><span id="genre" >Action</span></div>
+        <div class="year"><ion-icon name="calendar"></ion-icon><span id="genre">2025</span></div>
+        <div class="duration"><ion-icon name="time"></ion-icon><span id="genre">2h 11min</span></div>
+        <div class="quality">4k</div>
+      </div>
+      <h2 class="card-title">Predator</h2>
+    </div>
+  </div>
+  </a>
+
+  <!-- Slide 2 -->
+  
+ <a href="../avatar-the-way-of-water/">
+  <div class="banner-card">
+    <img src="https://i.postimg.cc/gkGfrQBC/96693d9990-w1500-55701577.webp" alt="banner" class="banner-img">
+    <div class="card-content">
+      <div class="card-info">
+        <div class="genre"><ion-icon name="film"></ion-icon><span id="genre"  >Adventure</span></div>
+        <div class="year"><ion-icon name="calendar"></ion-icon><span id="genre">2025</span></div>
+        <div class="duration"><ion-icon name="time"></ion-icon><spanv id="genre">2h 10min</span></div>
+        <div class="quality">HD</div>
+      </div>
+      <h2 class="card-title">Avatar</h2>
+     
+    </div>
+  </div>
+</a>
+  
+  
+  <!-- Slide 3 -->
+<a href="../tron-ares/">
+  <div class="banner-card">
+    <img src="https://i.postimg.cc/MGgCTGhf/5db70f8ebd-np0dsehlddbfyhfrtqcil1gr0tq.webp" alt="banner" class="banner-img">
+    <div class="card-content">
+      <div class="card-info">
+        <div class="genre"><ion-icon name="film"></ion-icon><span id="genre">Action</span></div>
+        <div class="year"><ion-icon name="calendar"></ion-icon><span id="genre">2025</span></div>
+        <div class="duration"><ion-icon name="time"></ion-icon><span  id="genre">7h 50min</span></div>
+        <div class="quality">HD</div>
+      </div>
+      <h2 class="card-title">Tron</h2>
+    </div>
+  </div>
+</a>
+  <!-- Slide 4 -->
+<a href="../havoc/"> 
+  <div class="banner-card">
+    <img src="https://i.postimg.cc/MKx8VvXt/fa258d1a95-44yfhklkam8comuxdzop2lnp0cs.webp" alt="banner" class="banner-img">
+    <div class="card-content">
+      <div class="card-info">
+        <div class="genre"><ion-icon name="film"></ion-icon><span id="genre" >Crime</span></div>
+        <div class="year"><ion-icon name="calendar"></ion-icon><span id="genre" >2025</span></div>
+        <div class="duration"><ion-icon name="time"></ion-icon><span id="genre">3h 07min</span></div>
+        <div class="quality">HD</div>
+      </div>
+      <h2 class="card-title">Havoc</h2>
+    </div>
+  </div>
+</a> 
+  
+  
+  
+  <br/>
+  <br/>
+  
+  <center>
+            <div class="streaming-logos-container">
+  <div class="streaming-logos">
+    <div class="logo">
+      <a href="/netflix/" target="_blank">
+        <img src="https://i.postimg.cc/B6kHkrPf/Netflix-Logo-4p4Fd-OAE.png" alt="Netflix">
+      </a>
+    </div>
+    <div class="logo"><a href="/prime-video/" target="_blank">
+    <img src="https://i.postimg.cc/4dqVqDHg/Prime-Video-Logo-d3BPTi-OQ.png" alt="Prime Video"></a></div>
+    <div class="logo">
+    <a href="/disney/" target="_blank">
+    <img src="https://i.postimg.cc/JnvZvfH8/Disney-Logo-t-Cn0kn6m.png" alt="Disney+"></a></div>
+    
+    
+    <div class="logo"><a href="/apple-tv/" target="_blank"> <img src="https://i.postimg.cc/G2VGVWT1/Apple-TVLogo-Z5pj4az9.png" alt="Apple TV"></a></div>
+    
+    <div class="logo"><a href="/showmax/" target="_blank"><img src="https://i.postimg.cc/TwFgFz5d/Showmax-Logo-BGppjzu-E.png" alt="showmax"></a></div>
+    
+    <div class="logo"><a href="/hulu/" target="_blank"><img src="https://i.postimg.cc/RFyKykJM/Hulu-Logo-U0-hi-EPk.png" alt="Hulu"></a></div>
+  </div>
+  
+</div>
+</center>
+<br/>
+
+  <!-- Add more .banner-card if you like -->
+  
+</section>
+
+
+
+
+
+
+
+
+
+
+<section id="search-results-container" class="movies">
+                <div class="filter-bar">
+                
+                
+                
+                    <div class="filter-dropdowns">
+                        <select name="genre" class="genre">
+                            <option value="all genres">All Genres</option>
+                            <option value="action">Action</option>
+                            <option value="adventure">Adventure</option>
+                            <option value="animal">Animal</option>
+                            <option value="animation">Animation</option>
+                            <option value="biography">Biography</option>
+                            <option value="drama">Drama</option>
+                            <option value="fantasy">Fantasy</option>
+                            <option value="horror">Horror</option>
+                            <option value="scifi">Sci-fi</option>
+                            <option value="war">War</option>
+                        </select>
+
+                        <select name="year" class="year">
+                            <option value="all years">All years</option>
+                             <option value="2026">2026</option>                           
+                            <option value="2024-2025">2024-2025</option>
+                            <option value="2020-2023">2020-2023</option>
+                            <option value="2010-2019">2010-2019</option>
+                            <option value="2000-2009">2000-2009</option>
+                            <option value="1980-1999">1980-1999</option>
+                        </select>
+                    </div>
+                    
+                    
+                          
+
+                    <div class="filter-radios">
+                        <input data-url="#" type="radio"  name="grade" id="featured" checked>
+                        <label for="featured">Featured</label>
+
+                        <input type="radio" name="grade" id="popular">
+                        <label for="popular">Popular</label>
+
+                        <input type="radio" name="grade" id="newest">
+                        <label for="newest">Newest</label>
+
+                        <div class="checked-radio-bg"></div>
+                    </div>
+                </div>
+     
+     
+     
+     
+                
+                
+                
+                
+<div class="movies-grid" >
+
+                    <div class="movie-card">
+                      <a href="../the-running-man/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/nh4ZNBgf/0375359dab-dkl78o9zxczvgjtncq9ukbylzqx.webp" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>20k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>6.3</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">The Running Man </h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Adventure</span>
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        
+                        </a>
+                    </div>
+                    
+                    
+                    
+                    
+                    
+                    
+                      <div class="movie-card">
+                    <a href="../mission-impossible/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/ZR45RVky/bcc67f49e305e703ee90e9e6cdb8aecc.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>56k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.5</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Mission Impossiable</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Thriller</span> 
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        
+                        </a>
+                    </div>
+                    
+                    
+                    <div class="movie-card"> 
+                 <a href="../f1/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/wvQp3mLc/vq-Bmy-Aj0Xm9Ln-S1xe1MSl-MAJy-Hq.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>19k</span>     
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.0</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div  id="card-body" class="card-body">
+                            <h3 class="card-title">F1</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Drama/Adverture</span>
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+
+                    
+                    
+                    
+                    
+
+
+<div class="movie-card">
+                                  <a href="../the-amateur/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/fLDRLB4b/c465c118b4cc1cb01488c16669661859.webp" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>15k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>6.7</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                            </a>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">The Amateur</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Thriller/Action</span>
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+  <div class="movie-card">
+                                  <a href="../wednesday/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/zfnf84QW/c5050e0e1240bb64f210ef1255e34605.webp" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>28k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.2</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                            </a>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title"> Wednesday</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Horror</span>
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+<div class="movie-card">
+                    <a href="../the-old-guard-2/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/50VJx3YQ/wqfu3b-PLJa-EWJVk3QOm0r-Khxf1A.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>14k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.6</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">The Old Guard 2</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Adverture</span> 
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        
+                        </a>
+                    </div>
+                    
+
+
+
+
+<div class="movie-card">
+                                  <a href="../power-book-iv/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/5tv1dG0y/c638fb3ed583126402f6ee5545cf0ac0.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>30k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.3</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                            </a>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Power Book Iv:Force</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Crime/Drama</span>
+                                <span id="genre" class="year">2022</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                   
+
+<div class="movie-card">
+                    <a href="../g20/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/k4qg4frD/85f150529d1a06c2877efed574a291b8.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>31k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>6.9</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">G20</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Thriller</span> 
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        
+                        </a>
+                    </div> 
+
+
+
+
+
+                    <div class="movie-card">
+                      <a href="../spiderman/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/brB48dkY/spider-men.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>21k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.4</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-3body" class="card-body">
+                            <h3 class="card-title">Spider-Man</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Adventure</span>
+                                <span id="genre" class="year">2017</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+              <div class="movie-card">
+                    <a href="../tulsa-king/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/d0dvPX1k/images-(101).jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>35k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.7</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Tulsa King</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Crime/Drama</span> 
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        
+                        </a>
+                    </div>     
+
+<div class="movie-card">
+                    <a href="../how-to-train-your-dragon/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/4dgGJ57Q/3lwl-JL8a-W6Wor9t-Kv-ME8Vo-Mn-Bkn.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>28k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.4</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">How To Train Your Dragon</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Adverture</span>
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        
+                        </a>
+                    </div>
+
+
+
+
+                    <div class="movie-card">
+                      <a href="../mortal-kombat-ii/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/YqY75CsS/images-(105).jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>30k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.6</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Mortal Kombat II</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action</span>
+                                <span id="genre" class="year">2026</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+
+                    <div class="movie-card">
+                      <a href="../eternals/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/c4YNZM9V/eternals.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>14k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>6.3</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Eternals</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Adventure/Action</span>
+                                <span id="genre" class="year">2021</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+
+
+                    <div class="movie-card">
+                      <a href="../dune/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/Y9jJP1LD/dune.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>17k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.0</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Dune</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Sci-fi/Adventure</span>
+                                <span id="genre" class="year">2021</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+                   
+                    <div class="movie-card">
+                    
+                       <a href="../1917/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/q7NwVQQK/1917.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>10k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.2</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">1917</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">War/Drama</span>
+                                <span id="genre" class="year">2021</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+
+                    <div class="movie-card">
+                      <a href="../shang-chi/">
+                    
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/d1vhmV70/shang-chi.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>16k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.4</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body"   class="card-body">
+                            <h3 class="card-title">Shang-Chi</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Fantasy</span>
+                                <span id="genre" class="year">2021</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+
+                    <div class="movie-card">
+                      <a href="../casino-royale/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/L6r638wM/casino-royale.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>20k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.0</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Casino Royale</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Adventure</span>
+                                <span id="genre" class="year">2006</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+                    
+                   <div class="movie-card">
+                    <a href="../nobody-2/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/yds8dvq9/8afa0c770d7eee9964d165b9e2297791.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>34k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.7</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                  <h3 class="card-title">Nobody 2</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Thriller</span> 
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        
+                        </a>
+                    </div>
+                    
+                    
+                    
+
+                    <div class="movie-card">
+                      <a href="../dark-knight/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/Gt6rKXMj/dark-knight.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>25k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>9.0</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">The Dark Knight</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Adventure</span>
+                                <span id="genre" class="year">2008</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+
+                    <div class="movie-card">
+                    
+                      <a href="../black-panther/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/hjjBqk6r/panther.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>46k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.9</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Black Panther</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Adventure</span>
+                                <span id="genre" class="year">2018</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+
+                    <div class="movie-card">
+                      <a href="../venom/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/QtyrN6rr/venom.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>19k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>6.6</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Venom</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Adventure</span>
+                                <span id="genre" class="year">2018</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+
+
+
+<div class="movie-card">
+                    <a href="../carry-on/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/Y9MC9bc9/c60a09b4c39638fed68e1d374cf57f4c.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>27k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>6.5</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Carry On</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Crime/Thriller</span> 
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        
+                        </a>
+                    </div>
+
+
+                    <div class="movie-card">
+                      <a href="../lord-of-the-rings/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/3JgJ9TT4/LOTR.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>30k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>9.0</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Lord Of The Rings</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Fantasy/Adventure</span>
+                                <span id="genre" class="year">2003</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+                    <div class="movie-card">
+                       <a href="../ballerina/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/qRwMCy4d/2VUmvqs-Hb6c-Etdfsc-EA6fqq-Vz-Lg.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>52k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.7</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Ballerina</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Adverture</span>
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+                    
+                <div class="movie-card">
+                    <a href="../back-in-action/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/3RYxRnMk/6f5afeabdd2a8106ddfb7c39b769287d.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>49k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.5</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Back In Action</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Comedy/Action</span> 
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        
+                        </a>
+                    </div>
+                       
+                    
+                    
+                    <div class="movie-card">
+                                  <a href="../heads-of-state/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/JnL81qDq/l-Vg-E5o-Lzf7ABmzy-ASEVcj-Yy-HI41.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>40k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.4</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                            </a>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Heads Of State </h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Drama</span>
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+                    
+                    
+                    
+                    <div class="movie-card">
+                       <a href="../family-guy/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/76k4xVG9/8o8ki-Bk-WFK3g-Vyt-Hdyz-EWUBXVf-K.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>29k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.4</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Family Guy</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Comedy/Drama</span>
+                                <span id="genre" class="year">1999</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+                    
+
+                    <div class="movie-card">
+                      <a href="../saving-private-ryan/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/VkgsQW5z/saving-private-ryan.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>18k</span>    </div>
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.6</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Saving Private Ryan</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">War/Action</span>
+                                <span id="genre" class="year">1998</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    <div class="movie-card">
+                       <a href="../brick/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/sX4r1h7J/v-TX9Cx-FNEQOlf-Xsgqec7xmc5Ut-D.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>14k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.0</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Brick</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Drama/Action</span>
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+                    
+                    
+                    
+                    <div class="movie-card">
+                       <a href="../goat/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/NjQwvZFT/MV5BYz-E5OTJk-OGMt-YWFi-Ni00NTlk-LWE3ZWIt-Y2Zl-Njky-OWVh-Mj-My-Xk-Ey-Xk-Fqc-Gc-V1-QL75-UX380-CR0-4-3.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>28k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.3</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Goat</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Animation</span>
+                                <span id="genre" class="year">2026</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+                    
+                    
+                    <div class="movie-card">
+                       <a href="../karate-kid-legends/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/DZ6ybLFt/AEgggz-Rr1v-ZCLY86MAp93li43z.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>37k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.0</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Karate Kid: Legends</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Drama/Action</span>
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+                    
+                    
+                  <div class="movie-card">
+                    <a href="../the-naked-gun-2/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/Zq3ZtgR9/8fbda9b5ff96909d419d3b3a9c22eeef.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>30k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.7</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">The Naked Gun 2</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Comedy/Action</span> 
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        
+                        </a>
+                    </div> 
+                    
+                    
+                    
+                    
+                    <div class="movie-card">
+                    <a href="../predator-killer-of-killers/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/tTp4T20Z/71203c9c81dc38dc252800a27d8660d1-edit-59289782211785.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>32k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>7.2</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Predator: killer of killers</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Adventure</span> 
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        
+                        </a>
+                    </div>
+                    
+                    
+                    
+
+                    <div class="movie-card">
+                      <a href="../gladiator/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/y8LKr6rd/gladiator.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>20k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.5</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Gladiator</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Adventure</span>
+                                <span id="genre" class="year">2000</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+                    
+                    <div class="movie-card">
+                       <a href="../sinner/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/B603qgLD/4Ck-Zl1LK6a5r-XBq-JB2ZP77h3N5i.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>26k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.5</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Sinner</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Fantasy</span>
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+                    
+                    <div class="movie-card">
+                    <a href="../the-pickup/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/Qthdt0LC/b89265bd58871fe0efc013a893aed339.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>17k</span>    
+                                </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>5.5</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">The Pickup</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Comedy</span> 
+                                <span id="genre" class="year">2025</span>
+                            </div>
+                        </div>
+                        
+                        </a>
+                    </div>
+                    
+                    
+                    
+
+                    <div class="movie-card">
+                      <a href="../avengers/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/6QSXtjKx/endgame.jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>19k</span>    </div>
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>8.5</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Avengers</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Sci-fi</span>
+                                <span id="genre" class="year">2019</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                    
+
+                    <div class="movie-card ">
+                      <a href="../wonder-woman/">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/nrtcsxXk/images-(80).jpg" alt="movie" class="card-img">
+
+                            <div class="card-overlay">
+
+                                <div class="eye-outline">
+                                    <ion-icon name="eye-outline"></ion-icon>
+                      <span>15k</span>    </div>
+
+                                <div class="rating">
+                                    <ion-icon name="star-outline"></ion-icon>
+                                    <span>5.4</span>
+                                </div>
+
+                                <div class="play">
+                                    <ion-icon name="play-circle-outline"></ion-icon>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-body" class="card-body">
+                            <h3 class="card-title">Wonder Woman</h3>
+
+                            <div class="card-info">
+                                <span id="genre" class="genre">Action/Adventure</span>
+                                <span id="genre" class="year">2020</span>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                  </div>
+                 
+ </section>
+ 
+ 
+ 
+ 
+ <button id="scrollToTopBtn">
+   <ion-icon name="rocket"></ion-icon>
+</button>   
+                
+                
+              
+ 
+
+        
+            
+            <section class="banner">
+        <div class="header-2">
+    <h2 class="most-viewed" id="most-viwed">Most Viewed</h2>
+    <div class="tabs">
+      <button class="tab-button active" data-target="day">Day</button>
+      <button class="tab-button" data-target="week">Week</button>
+      <button class="tab-button" data-target="month">Month</button>
+    </div>
+  </div>
+  
+
+  <!-- Day Tab Content -->
+  <a href="../raw/">
+  <div id="day" class="movie-list active">
+    <div class="movie-card-2">
+    
+      <img src="https://i.postimg.cc/nrtcsxXP/pv5WNn-LUo7mp-T8k901Lo8Uovrq-I.jpg" alt="Raw">
+      <div class="movie-info">
+        <div class="movie-title">Raw</div>
+        <div class="movie-meta">
+          <span id="genre" class="badge">HD</span>
+          <span  id="genre">MOVIE</span>
+          <span id="genre" class="star">★ 7.7</span>
+        </div>
+      </div>
+    </div>
+    </a>
+    
+    
+
+<a href="../superman-2025/">
+    <div class="movie-card-2">
+      <img src="https://i.postimg.cc/cCN4KWv2/ombsmh-YUq-R4qq-OLOx-Ayr5V8hbyv.jpg" alt="Superman">
+      <div class="movie-info">
+        <div class="movie-title">Superman</div>
+        <div class="movie-meta">
+          <span id="genre"class="badge">HD</span>
+          <span id="genre">MOVIE</span>
+          <span id="genre" class="star">★ 7.5</span>
+        </div>
+      </div>
+    </div>
+</a>
+
+<a href="../how-to-train-your-dragon/">
+    <div class="movie-card-2">
+      <img src="https://upload.wikimedia.org/wikipedia/en/9/99/How_to_Train_Your_Dragon_Poster.jpg" alt="How to Train Your Dragon">
+      <div class="movie-info">
+        <div class="movie-title">How To Train Your Dragon</div>
+        <div class="movie-meta">
+          <span id="genre" class="badge">HD</span>
+          <span  id="genre">MOVIE</span>
+          <span id="genre" class="star">★ 8.2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </a>
+  
+
+
+  <!-- Week Tab Content -->
+  
+  <a href="../the-dark-knight/">
+  <div id="week" class="movie-list">
+    <div class="movie-card-2">
+      <img src="https://i.postimg.cc/JnL81qDq/l-Vg-E5o-Lzf7ABmzy-ASEVcj-Yy-HI41.jpg" alt="The Dark Knight">
+      <div class="movie-info">
+        <div class="movie-title">Heads of state</div>
+        <div class="movie-meta">
+          <span id="genre" class="badge">HD</span>
+          <span id="genre">MOVIE</span>
+          <span id="genre" class="star">★ 9.0</span>
+        </div>
+      </div>
+    </div>
+</a>
+
+
+<a href="../inception/">
+    <div class="movie-card-2">
+      <img src="https://i.postimg.cc/BbrbZ1Jc/Screenshot-20260510-152322-com-android-chrome-edit-192119083985788.jpg" alt="Inception">
+      <div class="movie-info">
+        <div class="movie-title">Inception</div>
+        <div class="movie-meta">
+          <span id="genre" class="badge">HD</span>
+          <span id="genre" >MOVIE</span>
+          <span id="genre" class="star">★ 8.8</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</a>
+  <!-- Month Tab Content -->
+  <a href="../interstellar/">
+  
+  <div id="month" class="movie-list">
+    <div class="movie-card-2">
+      <img src="https://upload.wikimedia.org/wikipedia/en/b/bc/Interstellar_film_poster.jpg" alt="Interstellar">
+      <div class="movie-info">
+        <div class="movie-title">Interstellar</div>
+        <div class="movie-meta">
+          <span id="genre" class="badge">HD</span>
+          <span  id="genre">MOVIE</span>
+          <span id="genre" class="star">★ 8.6</span>
+        </div>
+      </div>
+    </div>
+    </a>
+
+<a href="../avatar-the-way-of-water/">
+    <div class="movie-card-2">
+      <img src="https://i.postimg.cc/x8STkQXF/Avatar-The-Way-of-Water-poster.jpg" alt="Avatar 2">
+      <div class="movie-info">
+        <div class="movie-title">Avatar: The Way of Water</div>
+        <div class="movie-meta">
+          <span id="genre" class="badge">HD</span>
+          <span id="genre">MOVIE</span>
+          <span id="genre" class="star">★ 7.9</span>
+        </div>
+      </div>
+    </div>
+  </div>   
+  </a>
+  
+   <a href="../rick-and-morty/">
+    <div class="movie-card-2">
+      <img src="https://i.postimg.cc/Hxgmp2c7/WGRQ8Fpjk-DTziv-QJ43t94b-Ou-Y0.jpg" alt="How to Train Your Dragon">
+      <div class="movie-info">
+        <div class="movie-title">Rick And Morty</div>
+        <div class="movie-meta">
+          <span id="genre" class="badge">HD</span>
+          <span id="genre"  >MOVIE</span>
+          <span id="genre" class="star">★ 7.5</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  </a>
+  
+  
+            
+           </section> 
+            
+            <br/>
+            
+              <!-- Trending Movie Section -->
+              
+              <section class="movies">
+    <div class="trending">
+      <div class="trending-header">
+
+        <h2>Trending Movie</h2>
+        <br/>
+        <a href="./more-movies/trending/" class="all">All →</a>
+      </div>
+
+      <div class="movie-slider">
+        <div class="movie"><a href="../playdate/">
+          <img src="https://i.postimg.cc/Hk5Jk6vD/edc4c3b20c646359da2ce17a49624c51.webp" alt="Frankenstein">
+          <p id="genre">Playdate</p>
+          </a>
+        </div>
+        <div class="movie"><a href="../Frankenstein/">
+          <img src="https://i.postimg.cc/FHcfHTCt/d052afe17631c20389322e7f1d314855.webp" alt="Safe House">
+          <p id="genre">Frankenstein</p>
+          </a>
+        </div>
+        <div class="movie"><a href="../worldbreaker/">
+          <img src="https://i.postimg.cc/dVd7V5Nv/32a00911c7672583a631d1884375ea01.webp" alt="The Handyman">
+          <p id="genre">Worldbreaker</p>
+          </a>
+        </div>
+        <div class="movie"><a href="../the-smashing/">
+          <img src="https://i.postimg.cc/T3my3t7z/b2ecee6ce1f97eac283dd479e6f4bd09.webp" alt="Good Fortune">
+          <p id="genre">The Smashing</p>
+          </a>
+        </div>
+        
+        <div class="movie"><a href="../good-fotune/">
+          <img src="https://i.postimg.cc/W1rD15Ys/f670f60c13dd13e9a6eeffcffb6a4b3d.webp" alt="The Handyman">
+          <p id="genre">Good Fotune</p>
+          </a>
+        </div>
+        
+        <div class="movie"><a href="../roofman/">
+          <img src="https://i.postimg.cc/JzJyzp69/e4639ad4c7e759e3385a3afc19157a57.webp" alt="The Handyman">
+          <p id="genre">Roofman</p>
+          </a>
+        </div>
+        
+        <div class="movie"><a href="../tron-ares/">
+          <img src="https://i.postimg.cc/HkxgSn53/cde254d94a9b6f4669778fbe409e60a5.webp" alt="The Handyman">
+          <p id="genre">Tron:Ares</p>
+          </a>
+        </div>
+        
+      </div>
+    </div>
+  </div>
+  </section>
+      
+            <br/>
+                
+              <!-- Nollywood Movie Section -->
+              
+              <section class="movies">
+    <div class="trending">
+      <div class="trending-header">
+        <h2>Nollywood Movie</h2>
+        <br/>
+        <a href="./more-movies/nollywood" class="all">All →</a>
+      </div>
+
+      <div class="movie-slider">
+        <div class="movie"><a href="../landline/">
+          <img src="https://i.postimg.cc/QM3F9cvF/2ec04b7a1d8494d109d49c5001078b2b-edit-106307259533257.jpg" alt="Frankenstein">
+          <p id="genre">Landline</p>
+          </a>
+        </div>
+        <div class="movie"><a href="../sin/">
+          <img src="https://i.postimg.cc/g0WxX31n/7743c5bd7b6b0ada9e0bf3ab688f4abe.jpg" alt="Safe House">
+          <p id="genre">Sin</p>
+          </a>
+        </div>
+        <div class="movie"><a href="../her-excellency/">
+          <img src="https://i.postimg.cc/vZ91Z02W/05b0d92d92fbd74a4e1ef297ad4bdd4a.jpg" alt="The Handyman">
+          <p id="genre">Her Excellency</p>
+          </a>
+        </div>
+        <div class="movie"><a href="../love-lust-&-other-thing/">
+          <img src="https://i.postimg.cc/zGWLGx2h/df4d08e143c4f5a96d71da4804062c16.jpg" alt="Good Fortune">
+          <p id="genre">Love Lust & Other Thing</p></a>
+        </div>
+        
+        <div class="movie"><a href="../farmer-bride/">
+          <img src="https://i.postimg.cc/8CS7JLxs/89529c51885216702cd9f3c2321cb807.jpg" alt="The Handyman">
+          <p id="genre">Farmers Bride</p>
+          </a>
+        </div>
+        
+        
+        <div class="movie"><a href="../love-in-every-word/">
+          <img src="https://i.postimg.cc/sgSBgTH7/24c90921fb4c785f0f74ca9a8e800616.webp" alt="The Handyman">
+          <p id="genre">Love In Every Word</p>
+          </a>
+        </div>
+        
+        
+        <div class="movie"><a href="../high-infedeity/">
+        
+          <img src="https://i.postimg.cc/DwsWwxp1/541b6773c2dd6eded80e28c97875a1ec.jpg" alt="The Handyman">
+          <p id="genre">High Infideity</p>
+          </a>
+        </div>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+  </section>
+  <br/>
+  
+  
+  
+     <!-- K Drama Section -->
+              
+              <section class="movies">
+    <div class="trending">
+      <div class="trending-header">
+        <h2>K Drama</h2>
+        <br/>
+        <a href="./more-movies/k-drama" class="all">All →</a>
+      </div>
+
+      <div class="movie-slider">
+        <div class="movie"><a href="../my-youth/">
+          <img src="https://i.postimg.cc/ZqSWB6XV/ea0a9c7d010737e9e2fd89fe7914922b.webp" alt="Frankenstein">
+          <p id="genre">My Youth</p>
+          </a>
+        </div>
+        <div class="movie">
+        <a href="../tempest/">
+          <img src="https://i.postimg.cc/wBp1yDns/4d9f8ffefdd964d5e0c26263a424d5d5.webp" alt="Safe House">
+          <p id="genre">Tempest</p>
+          </a>
+        </div>
+        <div class="movie"><a href="../twelve/">
+          <img src="https://i.postimg.cc/GmKRqS44/6dc2adb80598706c5ba6354c6c86cedd.webp" alt="The Handyman">
+          <p id="genre">Twelve</p>
+          </a>
+        </div>
+        <div class="movie"><a href="../typhoon/">
+        
+          <img src="https://i.postimg.cc/TwHBBzxW/250043afe6d62146388d4cd6c17cedb8.webp" alt="Good Fortune">
+          <p id="genre">Typhoon Boss</p>
+          </a>
+        </div>
+        
+        <div class="movie"><a href="../last-summer/">
+          <img src="https://i.postimg.cc/Qd1s1d3q/563844264cd47f81cf83c8d89fc63e88.webp" alt="The Handyman">
+          <p id="genre">Last Summer </p>
+          </a>
+        </div>
+        
+        
+        <div class="movie"><a href="../dear-x/">
+          <img src="https://i.postimg.cc/4dTYVSMq/8744a9a72b7b62451c928dd0f9334158.jpg" alt="The Handyman">
+          <p id="genre">Dear X</p>
+          </a>
+        </div>
+        
+        
+        <div class="movie"><a href="../the-moon-flows-through-the-river/">
+          <img src="https://i.postimg.cc/PqnXR84Q/93298d47c8bc339da9d4b9b4e3d713d7.webp" alt="The Handyman">
+          <p id="genre">The Moon Flows...</p>
+          </a>
+        </div>
+        
+        
+        
+      </div>
+    </div>
+  </div>
+  </section>
+  <br/>
+  <br/>
+  
+  
+  
+  
+  
+  
+            
+            
+          
+            <section class="category" id="category">
+                <h2 class="section-heading">Category</h2>
+
+                <div class="category-grid">
+                    <div class="category-card">
+                    <a href="../../category/action/">
+                        <img src="https://i.postimg.cc/JzfWFmfC/action.jpg" alt="image" class="card-img">
+                        <div class="name">Action</div>
+                        <div class="total">100</div>
+                        </a>
+                    </div>
+
+                    <div class="category-card">
+                    <a href="../../category/comedy/">
+                        <img src="https://i.postimg.cc/CKpxqjL8/comedy.jpg" alt="image" class="card-img">
+                        <div class="name">Comedy</div>
+                        <div class="total">50</div>
+                        </a>
+                    </div>
+                    
+
+                    <div class="category-card">
+                    <a href="../../category/thriller/">
+                        <img src="https://i.postimg.cc/3rfrBMxY/thriller.webp" alt="image" class="card-img">
+                        <div class="name">Thriller</div>
+                        <div class="total">20</div>
+                        </a>
+                    </div>
+
+                    <div class="category-card">
+                    <a href="../../category/horror/">
+                        <img src="https://i.postimg.cc/HkXpdV4k/horror.jpg" alt="image" class="card-img">
+                        <div class="name">Horror</div>
+                        <div class="total">80</div>
+                        </a>
+                    </div>
+                    
+
+                    <div class="category-card">
+                    <a href="../../category/adventure/">
+                        <img src="https://i.postimg.cc/qRRVhRnn/adventure.jpg" alt="image" class="card-img">
+                        <div class="name">Adventure</div>
+                        <div class="total">100</div>
+                        </a>
+                    </div>
+
+                    <div class="category-card">
+                    <a href="../../category/animation/">
+                        <img src="https://i.postimg.cc/15pmZ8K5/animated.jpg" alt="image" class="card-img">
+                        <div class="name">Animation</div>
+                        <div class="total">50</div>
+                        </a>
+                    </div>
+
+                    <div class="category-card">
+                    
+                    <a href="../../category/crime/">
+                        <img src="https://i.postimg.cc/XvX6Xq95/crime.jpg" alt="image" class="card-img">
+                        <div class="name">Crime</div>
+                        <div class="total">20</div>
+                        </a>
+                    </div>
+                    
+                    
+
+                    <div class="category-card">
+                    <a href="../../category/sci-fi/">
+                        <img src="https://i.postimg.cc/8568BYKP/sci-fi.jpg" alt="image" class="card-img">
+                        <div class="name">Sci-fi</div>
+                        <div class="total">80</div>
+                    </div>
+                    </a>
+                </div>
+            </section>
+            
+            
+            
+            <section class="live" id="blog">
+                <h2 class="section-heading">Blog</h2>
+
+                <div class="live-grid">
+                    <div class="live-card">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/MTmSXQVs/8c993408-ronaldo1.jpg"  alt="image" class="card-img">
+                            <div style="color:fff;" class="live-badge">Sport</div>
+                            <div class="total-viewers">3.5M viewers</div>
+                            <div class="play">
+                            </div>
+                        </div>
+                       <div class="card-body">
+                            <img src="https://i.postimg.cc/05fwGVcY/Black-White-Y2K-Aesthetic-Streetwear-Logo-20260511-071451-0000-edit-191393575593190.png" alt="image" class="avatar">
+                            <h3  class="card-title">Sports <br> Competitions, athletes, team news, sporting events</h3>
+                           
+                        </div>
+                    </div>
+                    
+                    
+                   
+
+                    <div class="live-card">
+                        <div class="card-head">
+                        
+                            <img src="https://i.postimg.cc/PxQjNwYV/images-(66).jpg" alt="image" class="card-img">
+                            <div style="color:#fff;" class="live-badge">Entertainment</div>
+                            <div class="total-viewers">1.7M viewers</div>
+                            <div class="play">
+                                
+                            </div>
+                         
+                        </div>
+
+                        <div class="card-body">
+                            <img src="https://i.postimg.cc/05fwGVcY/Black-White-Y2K-Aesthetic-Streetwear-Logo-20260511-071451-0000-edit-191393575593190.png" alt="image" class="avatar">
+                            <h3 class="card-title">Entertainment <br>Movies, music, celebrity news, arts and culture </h3>
+                            
+                        </div>
+                        
+                    </div>
+
+
+
+                    <div class="live-card">
+                        <div class="card-head">
+                            <img src="https://i.postimg.cc/0Q0srwDc/images-(65).jpg" alt="image" class="card-img">
+                            <div  style="color:#fff;" class="live-badge">Politics</div>
+                            <div class="total-viewers">468K viewers</div>
+                            <div class="play">
+                                
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <img src="https://i.postimg.cc/05fwGVcY/Black-White-Y2K-Aesthetic-Streetwear-Logo-20260511-071451-0000-edit-191393575593190.png" alt="image" class="avatar">
+                            <h3 class="card-title">Politics <br> Is Shettima Defying Tinubu’s Leadership?
+
+</h3>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            
+            
+  
+            
+        <section class="category" id="music">
+                <h2 class="section-heading">MUSIC</h2>
+
+                <div class="category-grid">
+                    <div class="category-card"><a href="../music/">
+                        <img src="https://i.postimg.cc/D0KyWhSq/images-(84)-edit-3641935667673.jpg" alt="image" class="card-img">
+                        <div class="name">Afro Beat</div>
+                        <div class="total">100</div></a>
+                    </div>
+
+                    <div class="category-card">
+                               <a href="../music/">
+                        <img src="https://i.postimg.cc/7hyYC451/squabble-up-kendrick-lamar.jpg" alt="image" class="card-img">
+                        <div class="name">Hip hop</div>
+                        <div class="total">50</div>
+                        </a>
+                    </div>
+                    
+
+
+                      <div class="category-card">
+                               <a href="../music/">
+                        <img src="https://i.postimg.cc/pTjLXrLq/images-(100).jpg" alt="image" class="card-img">
+                        <div class="name">Amapiano</div>
+                        <div class="total">40</div>
+                        </a>
+                    </div>
+
+
+
+                    <div class="category-card"><a href="../music/"><img src="https://i.postimg.cc/RhzV3mWX/WALLPAPER-BREEZY-edit-349199757468590.jpg" alt="image" class="card-img">
+                        <div class="name">R&b</div>
+                        <div class="total">20</div></a>
+                    </div>
+        
+        
+        </section>
+        
+        
+        
+        
+        <section class="live" id="novel">      
+   </section>         
+   
+
+            <section class="live" id="live">
+                <h2 class="section-heading">NOVEL</h2>
+
+                <div class="live-grid">
+                    <div class="live-card">
+                       <a href="../bookshelf/">
+                        <div class="card-head">
+                     
+                            <img src="https://i.postimg.cc/xdpsdL46/317eaf8701f9700bef5df688fa8cc5c7-edit-192886968159629.jpg" alt="image" class="card-img">
+                            <div style="color:#fff;" class="live-badge">Contemporary
+
+</div>
+                            <div class="total-viewers">305K viewers</div>
+                            <div class="play">
+                                
+                            </div>
+                            
+                        </div>
+
+                        <div class="card-body">
+                            <img src="https://i.postimg.cc/XJvpsb2Q/Black-White-Y2K-Aesthetic-Streetwear-Logo-20260511-072816-0000-edit-192199028445671.png" alt="image" class="avatar">
+                            <h3 class="card-title">A heartfelt contemporary tale of love, loss, and second chances</h3>
+                        </div>
+                        </a>
+                        
+                    </div>
+
+                    <div class="live-card">
+                        <div class="card-head">
+                        <a href="../bookshelf/">
+                            <img src="https://i.postimg.cc/WzRJ9yxM/Screenshot-20260510-152146-com-android-chrome-edit-190446668575105.jpg" alt="image" class="card-img">
+                            <div style="color:#fff;" class="live-badge">Mystery
+
+</div>
+                            <div class="total-viewers">1.1M viewers</div>
+                            <div class="play">
+                                
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <img src="https://i.postimg.cc/XJvpsb2Q/Black-White-Y2K-Aesthetic-Streetwear-Logo-20260511-072816-0000-edit-192199028445671.png" alt="image" class="avatar">
+                            <h3 class="card-title">A chilling mystery where every clue leads deeper into danger</h3>
+                        </div>
+                        </a>
+                    </div>
+                    
+                    
+
+                    <div class="live-card">
+                        <div class="card-head">
+                        <a href="../bookshelf/">
+                            <img src="https://i.postimg.cc/gJLZHptS/Screenshot-20260510-152156-com-android-chrome-edit-190461691801145.jpg" alt="image" class="card-img">
+                            <div style="color:#fff;" class="live-badge">Paranormal
+
+</div>
+                            <div class="total-viewers">468K viewers</div>
+                            <div class="play">
+                                
+                            </div>
+                        </div>
+
+                        <div class="card-body">
+                            <img src="https://i.postimg.cc/XJvpsb2Q/Black-White-Y2K-Aesthetic-Streetwear-Logo-20260511-072816-0000-edit-192199028445671.png" alt="image" class="avatar">
+                            <h3 class="card-title">Where every step pulls you closer to the other side</h3>
+                        </div>
+                        
+                    </div>
+                    </a>
+                </div>
+            </section>
+            
+            
+            <!--pop up/Overlay -->
+<div class="spectacledcoder-overlay" id="popup-overlay" onclick="closepopup()" aria-hidden="true"></div>
+
+<!--------- pop up --------->
+<div
+  class="spectacledcoder-pop-up"
+  id="pop-up"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="popup-title"
+  aria-describedby="popup-desc"
+>
+  <div class="spectacledcoder-pop-up-top">
+    <button class="close-btn" id="close-btn" type="button" aria-label="Close pop-up" onclick="closepopup()">
+      <!-- Close (X) SVG -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="spectacledcoder-pop-up-content">
+    <h3 id="popup-title" style="margin:0 0 6px 0;">Exclusive Movie Updates</h3>
+    <p id="popup-desc">
+      📽️ Never miss a movie, music and news update again → Join our Telegram family!
+    </p>
+
+    <!-- Use a button with an href via JS for valid HTML (no button inside anchor) -->
+    <button class="spectacledcoder-cta" type="button" onclick="window.open('#','_blank','noopener')">
+      <p>Join now</p>
+      <!-- Send icon -->
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M22 2L11 13" stroke="#5C7CFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 2l-7 20-4-9-9-4 20-7Z" stroke="#5C7CFA" stroke-width="2" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </button>
+
+    <div class="muted" style="margin-top:8px;">No spam. Just design goodies ✨</div>
+  </div>
+</div>
+
+
+
+            
+   
+            
+            
+            
+            
+        </main>
+        
+   
+        <footer>
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="navbar-brand2">
+                    MoBoxed.com
+                </a>
+                <br>
+                    <p class="slogan">Movies & TV Shows, politics, Music etc</p>
+
+                    <div class="social-link">
+                        <a href="#"><ion-icon name="paper-plane"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+                        <a href="#"><ion-icon name="logo-tiktok"></ion-icon></a>
+           
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <ul>
+                        <h4 class="link-heading">MoBoxed</h4>
+    
+                        <li class="link-item"><a href="#">About us</a></li>
+                        <li class="link-item"><a href="#">My profile</a></li>
+                        <li class="link-item"><a href="#">Pricing plans</a></li>
+                        <li class="link-item"><a href="#">Contacts</a></li>
+                    </ul>
+    
+                    <ul>
+                        <h4 class="link-heading">Browse</h4>
+    
+                        <li class="link-item"><a href="#blog">Blog</a></li>
+                        <li class="link-item"><a href="#music">Music</a></li>
+                        <li class="link-item"><a href="#most-viwed" href="#">Most Viwed</a></li>
+                        <li class="link-item"><a href="#novel">Novel</a></li>
+                    </ul>
+    
+                    <ul>
+    <h4 class="link-heading">Category</h4>
+    
+                        <li class="link-item"><a href="#">TV Shows</a></li>
+                        <li class="link-item"><a href="#">Movies</a></li>
+                        <li class="link-item"><a href="#">Kids</a></li>
+                        <li class="link-item"><a href="#">Collections</a></li>
+                    </ul>
+    
+                    <ul>
+                        <h4 class="link-heading">Help</h4>
+    
+                        <li class="link-item"><a href="#">Account & Billing</a></li>
+                        <li class="link-item"><a href="#">Plans & Pricing</a></li>
+                        <li class="link-item"><a href="#">Supported Devices</a></li>
+                        <li class="link-item"><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-copyright">
+                <div class="copyright">
+                    <p>&copy; Copyright 2025 MoBoxed</p>
+                </div>
+
+                <div class="wrapper">
+                    <a href="#">Privacy policy</a>
+                    <a href="#">Terms and conditions</a>
+                </div>
+            </div>
+            
+            
+
+        </footer>
+    </div>
+     <!-- ✅ JavaScript:login/signup dropdown -->
+    <script>
+    const toggleBtn = document.getElementById('signin-toggle');
+    const dropdown = document.getElementById('authDropdown');
+    const signInTab = document.getElementById('signInTab');
+    const signUpTab = document.getElementById('signUpTab');
+    const signInForm = document.getElementById('signInForm');
+    const signUpForm = document.getElementById('signUpForm');
+
+    toggleBtn.addEventListener('click', () => {
+      dropdown.classList.toggle('active');
+    });
+
+    signInTab.addEventListener('click', () => {
+      signInTab.classList.add('active');
+      signUpTab.classList.remove('active');
+      signInForm.style.display = 'flex';
+      signUpForm.style.display = 'none';
+    });
+
+    signUpTab.addEventListener('click', () => {
+      signUpTab.classList.add('active');
+      signInTab.classList.remove('active');
+      signUpForm.style.display = 'flex';
+      signInForm.style.display = 'none';
+    });
+  </script>
+  
+  
+  
+    
+  
+
+
+      <!-- ✅ JavaScript:Disable pinch-to-zoom on touch devices-->
+  <script>
+    // Prevent keyboard shortcuts for copying
+    document.addEventListener('keydown', function (e) {
+      if (
+        (e.ctrlKey && (e.key === 'c' || e.key === 'u' || e.key === 's' || e.key === 'p')) || // Ctrl+C/U/S/P
+        (e.metaKey && (e.key === 'c' || e.key === 'u')) || // Cmd+C/U on Mac
+        e.key === 'F12' // Dev tools
+      ) {
+        e.preventDefault();
+      }
+    });
+
+    // Disable pinch-to-zoom on touch devices
+    document.addEventListener('touchstart', function (e) {
+      if (e.touches.length > 1) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+
+    // Prevent zoom via Ctrl + scroll
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <!-- ✅ JavaScript:remove the icon and show only “close- signin/close toggle-->
+    <script>
+  const signinToggle = document.getElementById("signin-toggle");
+
+  signinToggle.addEventListener("click", function (e) {
+    e.preventDefault();
+
+    this.innerHTML = this.textContent.toLowerCase() === "close" ? 
+      '<ion-icon class="plane-icon" name="paper-plane-outline"></ion-icon>' : 
+      'close';
+  });
+</script>
+
+
+
+    <!-- ✅ JavaScript: most viem-->
+    
+    <script>
+    const buttons = document.querySelectorAll(".tab-button");
+    const lists = document.querySelectorAll(".movie-list");
+
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        // Remove active class from all buttons
+        buttons.forEach(btn => btn.classList.remove("active"));
+        // Hide all lists
+        lists.forEach(list => list.classList.remove("active"));
+
+        // Add active to clicked button
+        button.classList.add("active");
+
+        // Show relevant movie list
+        const targetId = button.getAttribute("data-target");
+        document.getElementById(targetId).classList.add("active");
+      });
+    });
+  </script>
+  
+      <!-- ✅ JavaScript: itemslist -->
+  
+  
+ <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const genreSelect = document.querySelector(".genre");
+  const yearSelect = document.querySelector(".year");
+  const radioInputs = document.querySelectorAll(".filter-radios input[type='radio']");
+  const movieCards = document.querySelectorAll(".movie-card");
+
+  function filterMovies() {
+    const selectedGenre = genreSelect.value.toLowerCase();
+    const selectedYear = yearSelect.value.toLowerCase();
+    const selectedGrade = document.querySelector(".filter-radios input[type='radio']:checked").id;
+
+    movieCards.forEach(card => {
+      const genreText = card.querySelector(".genre")?.textContent.toLowerCase() || "";
+      const yearText = card.querySelector(".year")?.textContent.toLowerCase() || "";
+
+      // genre match
+      const genreMatch = selectedGenre === "all genres" || genreText.includes(selectedGenre);
+
+      // year match
+      let yearMatch = false;
+      if (selectedYear === "all years") {
+        yearMatch = true;
+      } else if (selectedYear.includes("-")) {
+        const [start, end] = selectedYear.split("-").map(y => parseInt(y));
+        const movieYear = parseInt(yearText);
+        yearMatch = movieYear >= start && movieYear <= end;
+      } else {
+        yearMatch = yearText === selectedYear;
+      }
+
+      // show or hide card
+      if (genreMatch && yearMatch) {
+        card.style.display = "";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  }
+
+  // Listen for changes
+  genreSelect.addEventListener("change", filterMovies);
+  yearSelect.addEventListener("change", filterMovies);
+
+  radioInputs.forEach(radio => {
+    radio.addEventListener("change", function () {
+      // update active label visually
+      document.querySelectorAll(".filter-radios label").forEach(label => label.classList.remove("active"));
+      const label = document.querySelector(`label[for="${this.id}"]`);
+      label.classList.add("active");
+
+      // run filter
+      filterMovies();
+    });
+  });
+
+  // Initial filter on page load
+  filterMovies();
+});
+</script>
+
+  
+  
+  
+   <!-- ✅ JavaScript:radio button for featured,popular & newest -->
+  
+  <script>
+    
+    
+    // Select all radio buttons with the name "grade"
+const radios = document.querySelectorAll('input[name="grade"]');
+
+radios.forEach(radio => {
+    radio.addEventListener('change', (e) => {
+        // Get the URL from the data attribute
+        const targetUrl = e.target.getAttribute('data-url');
+        
+        // If a URL exists, redirect the browser
+        if (targetUrl) {
+            window.location.href = targetUrl;
+        }
+    });
+});
+
+    
+    </script>
+    
+    
+    
+    
+    
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const genreSelect = document.querySelector(".genre");
+  const yearSelect = document.querySelector(".year");
+  const gradeRadios = document.querySelectorAll('input[name="grade"]');
+  const movieCards = document.querySelectorAll(".movie-card");
+
+  function normalizeText(text) {
+    return text.toLowerCase().replace(/\s+/g, '');
+  }
+
+  function isYearInRange(selectedYear, movieYear) {
+    if (selectedYear === "all years") return true;
+    if (!selectedYear.includes("-")) return selectedYear === movieYear;
+    const [start, end] = selectedYear.split("-").map(Number);
+    return movieYear >= start && movieYear <= end;
+  }
+
+  function filterMovies() {
+    const selectedGenre = genreSelect.value.toLowerCase();
+    const selectedYear = yearSelect.value;
+    const selectedGrade = document.querySelector('input[name="grade"]:checked').id;
+
+    movieCards.forEach(card => {
+      const genreText = card.querySelector(".card-info .genre")?.textContent.toLowerCase() || "";
+      const yearText = card.querySelector(".card-info .year")?.textContent || "";
+      const ratingText = parseFloat(card.querySelector(".rating span")?.textContent || 0);
+
+      // Genre filter
+      const genreMatch = selectedGenre === "all genres" || normalizeText(genreText).includes(selectedGenre);
+
+      // Year filter
+      const yearMatch = isYearInRange(selectedYear, yearText);
+
+      // Grade filter
+      let gradeMatch = true;
+      if (selectedGrade === "featured") {
+        gradeMatch = ratingText >= 8.5;
+      } else if (selectedGrade === "popular") {
+        gradeMatch = ratingText >= 7 && ratingText < 8.5;
+      } else if (selectedGrade === "newest") {
+        gradeMatch = parseInt(yearText) >= 2024;
+      }
+
+      if (genreMatch && yearMatch && gradeMatch) {
+        card.style.display = "";
+      } else {
+        card.style.display = "none";
+      }
+    });
+  }
+
+  genreSelect.addEventListener("change", filterMovies);
+  yearSelect.addEventListener("change", filterMovies);
+  gradeRadios.forEach(radio => radio.addEventListener("change", filterMovies));
+
+  // Initial filter
+  filterMovies();
+});
+</script>
+
+
+
+<!--Viem Ionicons scripts -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+
+
+
+
+
+
+<!-- Ionicons CDN -->
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+
+<script>
+    document.getElementById('loadMoreBtn').addEventListener('click', function() {
+        const btnText = this.querySelector('.btn-text');
+        const spinner = this.querySelector('.spinner');
+
+        btnText.textContent = 'Loading...';
+        spinner.style.display = 'inline-block';
+
+        // Simulate loading for 2 seconds
+        setTimeout(() => {
+            btnText.textContent = 'Load More';
+            spinner.style.display = 'none';
+        }, 2000);
+    });
+</script>
+
+
+
+  <!-- ✅ JavaScript: Loadmore button-->
+
+
+<!-- Ionicons for icons -->
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+
+    
+    
+     <!-- ✅ JavaScript: scrolling up button -->
+    <script>
+        const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+
+        window.addEventListener("scroll", () => {
+            const scrollY = window.scrollY;
+            const documentHeight = document.documentElement.scrollHeight;
+            const viewportHeight = window.innerHeight;
+
+            // Calculate when user is at 50% scroll point
+            const middlePoint = (documentHeight - viewportHeight) / 2;
+
+            if (scrollY >= middlePoint) {
+                scrollToTopBtn.classList.add("show");
+            } else {
+                scrollToTopBtn.classList.remove("show");
+            }
+        });
+
+        scrollToTopBtn.addEventListener("click", () => {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    </script>
+    
+    
+   
+
+<!-- ✅ JavaScript: Functionality -->
+<script src="./scriptt.js"></script>
+
+<script>
+  const slides = document.querySelectorAll('.banner-card');
+  let index = 0;
+
+  function showSlide(i) {
+    slides.forEach((slide, idx) => {
+      slide.style.display = idx === i ? 'block' : 'none';
+    });
+  }
+
+  // Auto-slide every 5 seconds
+  setInterval(() => {
+    index = (index + 1) % slides.length;
+    showSlide(index);
+  }, 5000);
+
+  // Initial display
+  showSlide(index);
+</script>
+
+
+   
+    <!-- ✅ JavaScript: search -->
+ <script src="search.js"></script>
+
+
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
+
+
+<!--------Novel clickable card box------------>
+<script>
+  document.querySelectorAll(".live-card").forEach(card => {
+    card.addEventListener("click", function () {
+      // Find the <a> tag inside the card
+      const link = this.querySelector("a");
+      if (link && link.getAttribute("href")) {
+        window.location.href = link.getAttribute("href");
+      }
+    });
+  });
+</script>
+
+<!--------Music clickable card box------------>
+<script>
+  document.querySelectorAll(".category-card").forEach(card => {
+    card.addEventListener("click", function () {
+      // Find the <a> tag inside the card
+      const link = this.querySelector("a");
+      if (link && link.getAttribute("href")) {
+        window.location.href = link.getAttribute("href");
+      }
+    });
+  });
+</script>
+
+
+
+<!--------Blog clickable card box------------>
+
+<script>
+  document.querySelectorAll(".live-card").forEach((card, index) => {
+    card.addEventListener("click", () => {
+      let link = "";
+
+      // You can map each card to its link:
+      if (index === 0) link = "../blog/sport/"; 
+      if (index === 1) link = "../blog/entertainment/";
+      if (index === 2) link = "../blog/politics/";
+
+      if (link) {
+        window.location.href = link;
+      }
+    });
+  });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--------------- popup ---------------->
+<script>
+  const popup = document.getElementById('pop-up');
+  const overlay = document.getElementById('popup-overlay');
+  const popupKey = "spectacledcoder_popup_shown"; // session key
+
+  function openpopup() {
+    overlay.classList.add('active');
+    popup.classList.add('active');
+  }
+
+  function closepopup() {
+    popup.classList.remove('active');
+    overlay.classList.remove('active');
+  }
+
+  // Show once per session, 10s after page load
+  window.addEventListener('load', () => {
+    if (!sessionStorage.getItem(popupKey)) {
+      const delay = 10000; // 10 seconds
+      setTimeout(openpopup, delay);
+      sessionStorage.setItem(popupKey, "1");
+    }
+  });
+
+  // ESC key closes popup
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closepopup();
+  });
+</script>
+
+<!------bookmark--------->
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const bookmarkSection = document.getElementById("bookmarks-section");
+
+  // Load saved bookmarks
+  let saved = JSON.parse(localStorage.getItem("bookmarks")) || [];
+
+  // Function to update bookmark icons in All Movies
+  function updateIcons() {
+    document.querySelectorAll(".movie-card").forEach(card => {
+      const id = card.getAttribute("data-id");
+      const icon = card.querySelector(".bookmark ion-icon");
+      if (saved.includes(id)) {
+        icon.setAttribute("name", "bookmark");
+      } else {
+        icon.setAttribute("name", "bookmark-outline");
+      }
+    });
+  }
+
+  // Function to render My Bookmarks section
+  function renderBookmarks() {
+    bookmarkSection.innerHTML = "";
+    if (saved.length === 0) {
+      bookmarkSection.innerHTML = "<p>No bookmarks yet.</p>";
+      return;
+    }
+    saved.forEach(id => {
+      const card = document.querySelector(`.movie-card[data-id="${id}"]`);
+      if (card) {
+        bookmarkSection.appendChild(card.cloneNode(true));
+      }
+    });
+  }
+
+  // Initial load
+  updateIcons();
+  renderBookmarks();
+
+  // Add event listeners to toggle bookmarks
+  document.querySelectorAll(".bookmark").forEach(bookmark => {
+    bookmark.addEventListener("click", (e) => {
+      e.preventDefault();
+      const card = bookmark.closest(".movie-card");
+      const id = card.getAttribute("data-id");
+
+      if (saved.includes(id)) {
+        saved = saved.filter(item => item !== id);
+      } else {
+        saved.push(id);
+      }
+
+      // Save
+      localStorage.setItem("bookmarks", JSON.stringify(saved));
+
+      // Refresh UI
+      updateIcons();
+      renderBookmarks();
+    });
+  });
+});
+</script>
+
+
+
+
+
+
+  <script  src="./script.js"></script>
+ 
+  <script  src="./script2.js"></script>
+  
+
+</body>
+</html>
+
+ <!------bookmark--------->
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  let saved = JSON.parse(localStorage.getItem("bookmarks") || "[]");
+
+  function updateIcons() {
+    document.querySelectorAll(".movie-card").forEach(card => {
+      const id = card.dataset.id;
+      const icon = card.querySelector(".bookmark ion-icon");
+      if (saved.find(m => m.id === id)) {
+        icon.setAttribute("name", "bookmark");
+        card.classList.add("bookmarked");
+      } else {
+        icon.setAttribute("name", "bookmark-outline");
+        card.classList.remove("bookmarked");
+      }
+    });
+  }
+
+  updateIcons();
+
+  document.querySelectorAll(".bookmark").forEach(bookmark => {
+    bookmark.addEventListener("click", (e) => {
+      e.preventDefault();
+      const card = bookmark.closest(".movie-card");
+      const movie = {
+        id: card.dataset.id,
+        title: card.dataset.title,
+        year: card.dataset.year,
+        genre: card.dataset.genre,
+        img: card.dataset.img,
+        link: card.dataset.link
+      };
+
+      if (saved.find(m => m.id === movie.id)) {
+        saved = saved.filter(m => m.id !== movie.id);
+      } else {
+        saved.push(movie);
+      }
+
+      localStorage.setItem("bookmarks", JSON.stringify(saved));
+      updateIcons();
+    });
+  });
+});
+</script>
+
+
+
+<!------------Global Moboxedoffice-------------->
+
+<script>
+
+const sliders = document.querySelectorAll(".slider");
+
+sliders.forEach(slider => {
+    slider.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        slider.scrollLeft += e.deltaY;
+    });
+});
+
+
+
+
+</script>
+
+
+
+
+
+
+
+
+  <script  src="./script.js"></script>
+ 
+  <script  src="./script2.js"></script>
+  
+
+</body>
+</html>
